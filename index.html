@@ -18,25 +18,13 @@ nav{position:fixed;inset:0 0 auto;z-index:80;display:flex;justify-content:space-
 .nav-right{display:flex;gap:12px;align-items:center}
 .pill{border:1px solid rgba(255,255,255,.4);color:#fff;background:transparent;border-radius:999px;padding:10px 20px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;font-family:inherit}
 .pill:hover{background:#d8ff3e;color:#0a0a0c;border-color:#d8ff3e}
-document.querySelectorAll(".bar i").forEach(b=>gsap.to(b,{width:b.dataset.w+"%",duration:1.5,ease:"power3.out",scrollTrigger:{trigger:b,start:"top 90%"}}));
-
-document.querySelectorAll(".arch .flow").forEach((path,i)=>{
-  const len=path.getTotalLength();
-  gsap.fromTo(path,{strokeDasharray:len,strokeDashoffset:len},
-    {strokeDashoffset:0,ease:"none",
-     scrollTrigger:{trigger:".arch",start:"top 78%",end:"bottom 62%",scrub:.7}});
-});
-document.querySelectorAll(".clip-card").forEach((el,i)=>{
-  gsap.from(el,{opacity:0,scale:.82,y:26,duration:.85,ease:"back.out(1.6)",delay:i*.09,
-    scrollTrigger:{trigger:".arch",start:"top 74%"}});
-});
 /* fullscreen menu */
 #menu{position:fixed;inset:0;background:#d8ff3e;color:#0a0a0c;z-index:70;clip-path:inset(0 0 100% 0);display:flex;flex-direction:column;justify-content:center;padding:0 7vw}
 #menu a{color:#0a0a0c;text-decoration:none;font-size:clamp(44px,9vw,104px);line-height:1.04;font-weight:500;letter-spacing:-.03em;text-transform:uppercase;display:block}
 #menu a em{color:#0a0a0c;text-transform:none}
 #menu small{letter-spacing:.22em;text-transform:uppercase;font-size:12px;margin-bottom:26px}
 /* HERO special: giant outline name behind, rotating badge */
-.hero{min-height:100svh;padding:20vh 5vw 8vh;position:relative;overflow:hidden}
+.hero{min-height:100svh;padding:17vh 5vw 8vh;position:relative;overflow:hidden}
 .outline{position:absolute;top:12vh;left:0;font-size:24vw;font-weight:600;letter-spacing:-.04em;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.13);white-space:nowrap;pointer-events:none}
 .orb{position:absolute;width:52vw;height:52vw;border-radius:50%;background:radial-gradient(circle,rgba(216,255,62,.15),transparent 65%);top:-18vw;right:-16vw;filter:blur(8px)}
 .badge-rot{position:absolute;right:6vw;top:24vh;width:118px;height:118px;animation:spin 14s linear infinite}
