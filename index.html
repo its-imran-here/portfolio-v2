@@ -63,7 +63,21 @@ section{padding:13vh 5vw;position:relative}
 .skill-row small{color:#8f8c84;letter-spacing:.16em;text-transform:uppercase;font-size:11px;text-align:right}
 .skill-row:hover h3{color:#d8ff3e;transform:translateX(14px)}
 /* ABOUT special: counters + portrait frame */
-.about{display:grid;grid-template-columns:1fr 1fr;gap:6vw;margin-top:44px;align-items:start}
+.about{display:grid;grid-template-columns:.85fr 1.15fr;gap:5vw;margin-top:44px;align-items:stretch}
+.ide{border-radius:16px;background:#0d0f14;border:1px solid #26282f;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.ide-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#14161d;border-bottom:1px solid #23252e}
+.ide-dot{width:12px;height:12px;border-radius:50%}
+.ide-tab{margin-left:14px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#e8e6df;background:#0d0f14;padding:7px 14px;border-radius:8px 8px 0 0;border:1px solid #23252e;border-bottom:none}
+.ide-tab i{color:#d8ff3e;font-style:normal}
+.ide-body{flex:1;display:flex;font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:2;padding:22px 0;min-height:300px}
+.ide-nums{width:48px;text-align:right;padding-right:16px;color:#3f424e;user-select:none}
+.ide-code{color:#b9b6ad;white-space:pre-wrap}.ide-code b{color:#d8ff3e;font-weight:400}.ide-code span{color:#f2f0ea}.ide-code .dim{color:#6f6d66}
+.ide-cursor{display:inline-block;width:8px;height:17px;background:#d8ff3e;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.ide-status{display:flex;justify-content:space-between;padding:9px 16px;background:#14161d;border-top:1px solid #23252e;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:#8f8c84}
+.ide-status b{color:#d8ff3e;font-weight:400}
+.own{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px}
+.own div{border:1px solid #26282f;border-radius:16px;padding:18px;background:#101116}.own b{display:block;font-size:15px;margin-bottom:6px}.own span{color:#8f8c84;font-size:13px;line-height:1.5}
 .frame{aspect-ratio:4/5;border-radius:22px;background:linear-gradient(160deg,#1a1c22,#0e0f13);border:1px solid #26282f;display:grid;place-items:center;position:relative;overflow:hidden}
 .frame .ini{font-size:120px;font-weight:600;color:transparent;-webkit-text-stroke:1px rgba(216,255,62,.55)}
 .frame small{position:absolute;bottom:18px;left:20px;color:#8f8c84;letter-spacing:.2em;text-transform:uppercase;font-size:11px}
@@ -219,21 +233,14 @@ footer h2 em{text-transform:none}
 </div></section>
 <section id="about"><div class="label reveal"><b>04</b> — About</div>
 <div class="about">
-<div class="frame reveal"><div style="width:82%;text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:13.5px;line-height:2;color:#b9b6ad">
-<div style="color:#6f6d66">// currently</div>
-<div><span style="color:#d8ff3e">const</span> imran = {</div>
-<div>&nbsp;&nbsp;role: <span style="color:#f2f0ea">"Manager &amp; Full Stack Dev"</span>,</div>
-<div>&nbsp;&nbsp;stack: [<span style="color:#f2f0ea">"React"</span>, <span style="color:#f2f0ea">"Nest.js"</span>, <span style="color:#f2f0ea">"TypeScript"</span>],</div>
-<div>&nbsp;&nbsp;ships: <span style="color:#f2f0ea">"production platforms"</span>,</div>
-<div>&nbsp;&nbsp;leads: <span style="color:#f2f0ea">true</span></div>
-<div>};</div></div><small>MD Imran — Dhaka, Bangladesh</small></div>
+<div class="ide reveal" id="ide"><div class="ide-bar"><span class="ide-dot" style="background:#ff5f57"></span><span class="ide-dot" style="background:#febc2e"></span><span class="ide-dot" style="background:#28c840"></span><span class="ide-tab"><i>TS</i>&nbsp; imran.ts</span></div><div class="ide-body"><div class="ide-nums">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9</div><div class="ide-code" id="ideCode"></div></div><div class="ide-status"><span><b>●</b> main · Dhaka, Bangladesh</span><span>TypeScript · UTF-8</span></div></div>
 <div><h2 class="reveal">From first commit to <em>production</em> — and the team that ships it.</h2>
 <p class="reveal">Full-stack developer focused on usable interfaces, reliable APIs and calm releases. I plan delivery, review code, unblock frontend and backend logic, and own Docker/AWS deployment with CI/CD. English professional, French learning.</p>
 <div class="counters">
 <div class="reveal"><b><span class="count" data-to="3">0</span><i>+</i></b><small>Years production</small></div>
 <div class="reveal"><b><span class="count" data-to="3">0</span></b><small>Platforms shipped</small></div>
 <div class="reveal"><b>1 mo</b><small>Notice period</small></div>
-</div></div></div></section>
+</div><div class="own reveal"><div><b>Frontend</b><span>React interfaces people can actually use</span></div><div><b>Backend</b><span>Nest.js APIs, Postgres &amp; MongoDB</span></div><div><b>Deployment</b><span>Docker, AWS, multi-server, monitoring</span></div><div><b>Leadership</b><span>Planning, reviews, unblocking teams</span></div></div></div></div></section>
 
 <section><div class="label reveal"><b>05</b> — Experience · line draws on scroll</div>
 <div class="tl"><div class="tl-fill" id="tlFill"></div>
@@ -310,4 +317,5 @@ const mbtn=document.querySelector(".magnetic");
 mbtn.addEventListener("mousemove",e=>{const b=mbtn.getBoundingClientRect();
   gsap.to(mbtn,{x:(e.clientX-b.left-b.width/2)*.25,y:(e.clientY-b.top-b.height/2)*.35,duration:.4})});
 mbtn.addEventListener("mouseleave",()=>gsap.to(mbtn,{x:0,y:0,duration:.55,ease:"elastic.out(1,.45)"}));
-</script></body></html>
+</script><script>(function(){var lines=['<span class="dim">// currently</span>','<b>const</b> imran = {','  role: <span>"Manager & Full Stack Dev"</span>,','  stack: [<span>"React"</span>, <span>"Nest.js"</span>, <span>"TypeScript"</span>],','  ships: <span>"production platforms"</span>,','  infra: <span>"Docker \u00b7 AWS \u00b7 CI/CD"</span>,','  leads: <span>true</span>','};',''];var plain=lines.map(function(l){return l.replace(/<[^>]+>/g,'')});var el=document.getElementById('ideCode');if(!el)return;var started=false;function type(){if(started)return;started=true;var li=0,ci=0;(function step(){if(li>=lines.length){el.innerHTML=lines.join('\n')+'<span class="ide-cursor"></span>';return}ci++;el.textContent=plain.slice(0,li).join('\n')+(li?'\n':'')+plain[li].slice(0,ci);el.insertAdjacentHTML('beforeend','<span class="ide-cursor"></span>');if(ci>=plain[li].length){li++;ci=0;setTimeout(step,140)}else setTimeout(step,26+Math.random()*40)})()}new IntersectionObserver(function(e,o){if(e[0].isIntersecting){type();o.disconnect()}},{threshold:.35}).observe(document.getElementById('ide'))})();</script>
+</body></html>
