@@ -14,7 +14,7 @@ em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:
 .label b{color:#d8ff3e;font-weight:500}
 /* NAV — only logo + menu + CV, zero clutter */
 nav{position:fixed;inset:0 0 auto;z-index:80;display:flex;justify-content:space-between;align-items:center;padding:22px 5vw;mix-blend-mode:difference}
-.logo{color:#fff;text-decoration:none;font-weight:600;font-size:16px}.logo em{color:#d8ff3e}
+.logo{color:#fff;text-decoration:none;font-weight:600;font-size:21px}.logo em{color:#d8ff3e}
 .nav-right{display:flex;gap:12px;align-items:center}
 .pill{border:1px solid rgba(255,255,255,.4);color:#fff;background:transparent;border-radius:999px;padding:10px 20px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;font-family:inherit}
 .pill:hover{background:#d8ff3e;color:#0a0a0c;border-color:#d8ff3e}
@@ -38,8 +38,8 @@ h1 em{text-transform:none}
 .cta{display:flex;gap:22px;margin-top:36px;align-items:center;flex-wrap:wrap;position:relative}
 .btn{padding:15px 27px;border-radius:999px;background:#d8ff3e;color:#0a0a0c;font-weight:600;font-size:14px;text-decoration:none;display:inline-block}
 .link{color:#f2f0ea;text-decoration:none;font-size:14px;border-bottom:1px solid #444;padding-bottom:3px}
-.scroll-hint{position:absolute;bottom:34px;left:5vw;color:#8f8c84;font-size:11px;letter-spacing:.26em;text-transform:uppercase}
-.scroll-hint:after{content:"";display:block;width:1px;height:44px;background:linear-gradient(#d8ff3e,transparent);margin-top:10px}
+.scroll-hint{position:absolute;bottom:34px;right:5vw;text-align:center;color:#8f8c84;font-size:11px;letter-spacing:.26em;text-transform:uppercase}
+.scroll-hint:after{content:"";display:block;width:1px;height:44px;background:linear-gradient(#d8ff3e,transparent);margin:10px auto 0}
 /* MARQUEE special: tilted lime band */
 .band{background:#d8ff3e;color:#0a0a0c;transform:rotate(-1.6deg) scale(1.03);padding:14px 0;overflow:hidden;white-space:nowrap;font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:15px}
 .band div{display:inline-block;will-change:transform}
@@ -290,8 +290,8 @@ gsap.from("nav",{y:-18,opacity:0,duration:.8,ease:"power3.out"});
 document.querySelectorAll(".reveal").forEach(el=>gsap.from(el,{y:38,opacity:0,duration:.95,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%"}}));
 gsap.to("#outline",{xPercent:-22,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1}});
 gsap.to(".orb",{y:380,x:-140,ease:"none",scrollTrigger:{trigger:document.body,start:"top top",end:"bottom bottom",scrub:1.2}});
-const mq=document.getElementById("mq");mq.innerHTML+=mq.innerHTML;
-gsap.to(mq,{xPercent:-50,duration:20,ease:"none",repeat:-1});
+const mq=document.getElementById("mq");mq.innerHTML=mq.innerHTML.repeat(6);
+gsap.to(mq,{xPercent:-16.6667,duration:20,ease:"none",repeat:-1});
 document.querySelectorAll(".proj").forEach((c,i)=>{
   gsap.from(c,{y:70,opacity:.4,scale:.97,duration:.9,ease:"power3.out",scrollTrigger:{trigger:c,start:"top 92%"}});
 });
@@ -317,5 +317,5 @@ const mbtn=document.querySelector(".magnetic");
 mbtn.addEventListener("mousemove",e=>{const b=mbtn.getBoundingClientRect();
   gsap.to(mbtn,{x:(e.clientX-b.left-b.width/2)*.25,y:(e.clientY-b.top-b.height/2)*.35,duration:.4})});
 mbtn.addEventListener("mouseleave",()=>gsap.to(mbtn,{x:0,y:0,duration:.55,ease:"elastic.out(1,.45)"}));
-</script><script>(function(){var lines=['<span class="dim">// currently</span>','<b>const</b> imran = {','  role: <span>"Manager & Full Stack Dev"</span>,','  stack: [<span>"React"</span>, <span>"Nest.js"</span>, <span>"TypeScript"</span>],','  ships: <span>"production platforms"</span>,','  infra: <span>"Docker \u00b7 AWS \u00b7 CI/CD"</span>,','  leads: <span>true</span>','};',''];var plain=lines.map(function(l){return l.replace(/<[^>]+>/g,'')});var el=document.getElementById('ideCode');if(!el)return;var started=false;function type(){if(started)return;started=true;var li=0,ci=0;(function step(){if(li>=lines.length){el.innerHTML=lines.join('\n')+'<span class="ide-cursor"></span>';return}ci++;el.textContent=plain.slice(0,li).join('\n')+(li?'\n':'')+plain[li].slice(0,ci);el.insertAdjacentHTML('beforeend','<span class="ide-cursor"></span>');if(ci>=plain[li].length){li++;ci=0;setTimeout(step,140)}else setTimeout(step,26+Math.random()*40)})()}new IntersectionObserver(function(e,o){if(e[0].isIntersecting){type();o.disconnect()}},{threshold:.35}).observe(document.getElementById('ide'))})();</script>
+</script><script>(function(){var lines=['<span class="dim">// currently</span>','<b>const</b> imran = {','  role: <span>"Manager & Full Stack Dev"</span>,','  stack: [<span>"React"</span>, <span>"Nest.js"</span>, <span>"TypeScript"</span>],','  ships: <span>"production platforms"</span>,','  infra: <span>"Docker \u00b7 AWS \u00b7 CI/CD"</span>,','  leads: <span>true</span>','};',''];var plain=lines.map(function(l){return l.replace(/<[^>]+>/g,'')});var full=plain.join('\n');var el=document.getElementById('ideCode');var ide=document.getElementById('ide');if(!el||!ide)return;function render(){var r=ide.getBoundingClientRect();var vh=window.innerHeight;var p=(vh*0.9-r.top)/(vh*0.75);p=Math.max(0,Math.min(1,p));var n=Math.floor(p*full.length);if(n>=full.length){el.innerHTML=lines.join('\n')+'<span class="ide-cursor"></span>'}else{el.textContent=full.slice(0,n);el.insertAdjacentHTML('beforeend','<span class="ide-cursor"></span>')}}window.addEventListener('scroll',function(){requestAnimationFrame(render)},{passive:true});window.addEventListener('resize',render);render()})();</script>
 </body></html>
